@@ -1,0 +1,29 @@
+[project]
+name = "shopify-workflow-system"
+version = "0.1.0"
+description = "Local-first Shopify content and image workflow system."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "imagehash>=4.3.2",
+  "lancedb>=0.27.1",
+  "numpy>=2.3.0",
+  "pillow>=11.2.1",
+  "typer>=0.23.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4.0",
+]
+
+[project.scripts]
+workflow = "shopify_workflow_system.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
